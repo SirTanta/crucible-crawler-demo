@@ -4,6 +4,8 @@
 - **Instruments and percussion:** VSCO 2 Community Edition by Versilian Studios, CC0 1.0. The music itself was made for this game.
 - **Walls and floors:** laid out and painted for the game, starting from scanned materials by Poly Haven, CC0 1.0.
 - **People in the yard:** shaped from MakeHuman's base mesh and clothes, CC0 1.0, then painted and animated for the game.
+- **How people walk:** fitted from the 100STYLE dataset by Ian Mason, Sebastian Starke and Taku Komura, CC BY 4.0, [doi.org/10.5281/zenodo.8127870](https://doi.org/10.5281/zenodo.8127870), averaged and changed for the game.
+- **Packing:** meshoptimizer by Arseny Kapoulkine, with Jasper St. Pierre's decoder, MIT.
 - **Placeholder voices:** Kokoro-82M, Apache 2.0.
 - **Fonts:** Barlow, Barlow Condensed and Spectral, SIL Open Font License 1.1.
 

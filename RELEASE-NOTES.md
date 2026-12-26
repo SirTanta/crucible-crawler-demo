@@ -1,6 +1,13 @@
-# Crucible Crawler demo 0.69.1
+# Crucible Crawler demo 0.81.0
 
-The first public demo. **[Play it in your browser](https://sirtanta.github.io/crucible-crawler-demo/play/)**, on a phone or a computer.
+**[Play it in your browser](https://sirtanta.github.io/crucible-crawler-demo/play/)**, on a phone or a computer. It's free.
+
+**New since 0.69.1**
+- A new opening. You hear the eight go under, one at a time
+- Everyone has been repainted, and their faces change with what they say
+- Your squad walks with you across the yard, and walks properly
+- New music for the yard, the halls, the old line, fights and hunts. It listens: it warms as people come home, and pulls away when you're losing
+- A Music page on the title, with everything you've heard so far
 
 **What's in it**
 - The academy yard, Sublevel One, Floors 1 to 4 and the fight at the bottom
@@ -10,11 +17,11 @@ The first public demo. **[Play it in your browser](https://sirtanta.github.io/cr
 - Touch, keyboard and gamepad
 
 **Good to know**
-- It loads as you go, up to about 39 MB in all.
-- Your progress stays in the browser you played in. You can copy a save code from the menu.
+- It loads as you go, up to about 47 MB in all.
+- Your progress stays in the browser you played in, and saves from the last version still load. You can copy a save code from the menu.
 - It's tested in Chromium. It hasn't been tried on many real phones, and older ones may struggle.
 - Known issues are listed in the [guide](wiki/Known-issues.md).
 
-**To play it offline**, download [crucible-crawler-demo-0.69.1.zip](https://sirtanta.github.io/crucible-crawler-demo/download/crucible-crawler-demo-0.69.1.zip), unpack it and open `index.html`.
+**To play it offline**, download [crucible-crawler-demo-0.81.0.zip](https://sirtanta.github.io/crucible-crawler-demo/download/crucible-crawler-demo-0.81.0.zip), unpack it and open `index.html`.
 
 The full game is coming soon. Until then, check out the books: the *Tanta Chronicles*.
