@@ -30,7 +30,7 @@ It's free, there's nothing to install, and there's no account. Your progress is 
 
 | | Touch | Keyboard | Gamepad |
 |---|---|---|---|
-| Walk and turn | The arrows | `W` `A` `S` `D` | Left stick |
+| Walk and turn | The arrows, or tap where you want to go | `W` `A` `S` `D` | Left stick |
 | Sidestep | Step left, Step right | `Q` `E` | Bumpers |
 | Talk, take, open | Walk into it, or tap it | Walk into it | Walk into it |
 | Pack, map, menu | The buttons | `I`, `M`, `Esc` | Y, X, Start |
