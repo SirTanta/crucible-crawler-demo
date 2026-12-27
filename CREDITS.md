@@ -6,7 +6,7 @@
 - **People in the yard:** shaped from MakeHuman's base mesh and clothes, CC0 1.0, then painted and animated for the game.
 - **How people walk:** fitted from the 100STYLE dataset by Ian Mason, Sebastian Starke and Taku Komura, CC BY 4.0, [doi.org/10.5281/zenodo.8127870](https://doi.org/10.5281/zenodo.8127870), averaged and changed for the game.
 - **Packing:** meshoptimizer by Arseny Kapoulkine, with Jasper St. Pierre's decoder, MIT.
-- **Placeholder voices:** Kokoro-82M, Apache 2.0.
+- **Voices:** computer-made from written descriptions with Qwen3-TTS VoiceDesign, Apache 2.0. They're nobody's real voice.
 - **Fonts:** Barlow, Barlow Condensed and Spectral, SIL Open Font License 1.1.
 
 The paintings were made with OpenAI ImageGen. The code was written with the help of AI tools.

@@ -1,4 +1,4 @@
-# Crucible Crawler demo 0.83.0
+# Crucible Crawler demo 0.85.1
 
 **[Play it in your browser](https://sirtanta.github.io/crucible-crawler-demo/play/)**, on a phone or a computer. It's free.
 
@@ -6,7 +6,7 @@
 - One tap and they keep walking. Or tap where you want to go
 - The first floors rebuilt: tracks and tunnel rings on the old line, new halls on Sublevel One, and light in every room
 - Faces on the party cards that show how everyone's doing
-- A new opening. You hear the eight go under, one at a time
+- A new opening scene on the radio: two squads, talking over each other, and then it goes wrong. New voices for everyone in it
 - Everyone has been repainted, and their faces change with what they say
 - Your squad walks with you across the yard, and walks properly
 - New music for the yard, the halls, the old line, fights and hunts. It listens: it warms as people come home, and pulls away when you're losing
@@ -25,6 +25,6 @@
 - It's tested in Chromium. It hasn't been tried on many real phones, and older ones may struggle.
 - Known issues are listed in the [guide](wiki/Known-issues.md).
 
-**To play it offline**, download [crucible-crawler-demo-0.83.0.zip](https://sirtanta.github.io/crucible-crawler-demo/download/crucible-crawler-demo-0.83.0.zip), unpack it and open `index.html`.
+**To play it offline**, download [crucible-crawler-demo-0.85.1.zip](https://sirtanta.github.io/crucible-crawler-demo/download/crucible-crawler-demo-0.85.1.zip), unpack it and open `index.html`.
 
 The full game is coming soon. Until then, check out the books: the *Tanta Chronicles*.
