@@ -4,7 +4,7 @@
 
 **New since 0.69.1**
 - It starts under the school now. Your three walk over out of the dark, you're briefed on the radio, and you're off. The yard is somewhere you come home to
-- Jon, Riona, Bram and Elliot speak, as you set off and in the quiet moments down below. So does the instructor who sends you
+- Jon, Riona, Bram and Elliot speak, as you set off and in the quiet moments down below. So do the instructor who sends you down, the medic on the radio and the people you find
 - Side passages have been dug out properly: timbers, planks, and tools left where they fell
 - One tap and they keep walking. Or tap where you want to go
 - The first floors rebuilt: tracks and tunnel rings on the old line, new halls on Sublevel One, and light in every room
@@ -23,7 +23,7 @@
 - Touch, keyboard and gamepad
 
 **Good to know**
-- It loads as you go, up to about 52 MB in all.
+- It loads as you go, up to about 55 MB in all.
 - Your progress stays in the browser you played in, and saves from the last version still load. You can copy a save code from the menu.
 - It's tested in Chromium. It hasn't been tried on many real phones, and older ones may struggle.
 - Known issues are listed in the [guide](wiki/Known-issues.md).
