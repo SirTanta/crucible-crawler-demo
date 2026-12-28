@@ -4,6 +4,7 @@
 
 **New since 0.69.1**
 - Jon, Riona, Bram and Elliot speak: on the walk to the arch, and in the quiet moments down below
+- Side passages have been dug out properly: timbers, planks, and tools left where they fell
 - One tap and they keep walking. Or tap where you want to go
 - The first floors rebuilt: tracks and tunnel rings on the old line, new halls on Sublevel One, and light in every room
 - Faces on the party cards that show how everyone's doing
