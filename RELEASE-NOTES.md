@@ -22,7 +22,7 @@
 - Touch, keyboard and gamepad
 
 **Good to know**
-- It loads as you go, up to about 51 MB in all.
+- It loads as you go, up to about 52 MB in all.
 - Your progress stays in the browser you played in, and saves from the last version still load. You can copy a save code from the menu.
 - It's tested in Chromium. It hasn't been tried on many real phones, and older ones may struggle.
 - Known issues are listed in the [guide](wiki/Known-issues.md).
