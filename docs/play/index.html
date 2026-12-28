@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a1215">
 <title>Crucible Crawler, a demo</title>
-<meta name="claude:search" content="A first-person, party-based dungeon crawler in a painted style. Walk the academy grounds, pick four cadets, explore stone corridors by lantern light and fight painted creatures in turn-based combat. Plays with keyboard, gamepad or a phone D-pad.">
 <link rel="stylesheet" href="web/fonts.css">
 <style>
   :root{
@@ -543,11 +542,7 @@ const KEEP=(()=>{
     for(const d of docs){ const k=d.id, v=d.data(); if(!v||!k.startsWith("crucible_")) continue; seen.add(k); if((v.at||0)<=(at[k]||0)&&!(at[k]==null&&mem[k]==null)){ if((v.at||0)<(at[k]||0)){ dirty.add(k); if(early.has(k)&&k==="crucible_autosave"&&!v.gone) set("crucible_auto1",await unpack(v)); } continue; }
       try{ if(v.gone) delete mem[k]; else mem[k]=await unpack(v); at[k]=v.at; store(k); dirty.delete(k); news=true; }catch(e){} }
     for(const k in mem) if(!seen.has(k)){ at[k]=at[k]||Date.now(); dirty.add(k); } early.clear(); return news; }
-  async function connect(){ // account storage, if this page has it
-    if(!window.claude||!window.claude.use){ open(); return; } state="looking"; const giveUp=setTimeout(()=>{ if(state==="looking") state="device"; open(); },10000);
-    try{ const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]); const id=user&&await user.id(); if(!db||!id){ state="device"; clearTimeout(giveUp); open(); return; }
-      const c=db.collection("data/users/"+id); const off=c.onSnapshot(async s=>{ if(s.metadata&&s.metadata.fromCache) return; setTimeout(()=>off&&off(),0); if(col) return; col=c; await merge(s.docs); state="account"; clearTimeout(giveUp); const late=ready; open(); if(late) tell(); soon(200); },()=>{ state="device"; clearTimeout(giveUp); open(); });
-    }catch(e){ state="device"; clearTimeout(giveUp); open(); } }
+  function connect(){ open(); }
   addEventListener("online",()=>soon(200));
   return { getItem:k=>mem[k]==null?null:mem[k], setItem:set, removeItem:drop, when:k=>at[k]||0, flush:()=>soon(0), connect, whenReady:f=>ready?f():waiters.push(f), get state(){ return state; }, get ready(){ return ready; }, get pending(){ return dirty.size>0||busy; }, set onchange(f){ tell=f; } };
 })();
@@ -6164,8 +6159,6 @@ KEEP.onchange=()=>{ if(el("scr-title").classList.contains("on")) drawTitle(); if
 window.addEventListener("load", ()=>{ saveVol(); 
   { const old=KEEP.getItem("crucible_suspend"); if(old){ const a=KEEP.getItem("crucible_autosave"); try{ if(!a||(JSON.parse(old).steps||0)>=(JSON.parse(a).steps||0)){ if(a) KEEP.setItem("crucible_auto1",a); KEEP.setItem("crucible_autosave",old); } }catch(e){} KEEP.removeItem("crucible_suspend"); } } // before 0.33 leaving the app saved to a place of its own
   drawTitle(); KEEP.whenReady(drawTitle); KEEP.connect();
-  const hot=window.claude&&window.claude.hot; if(hot&&hot.snapshot) hot.snapshot(()=>inPlay()?{save:JSON.stringify(serializeState())}:CB&&!G.over?{save:KEEP.getItem(G.endless?ENDLESS.key:"crucible_autosave")}:{});
-  if(hot&&hot.ready) hot.ready(d=>{ if(d&&d.save&&el("scr-title").classList.contains("on")) try{ restoring=true; applyState(JSON.parse(d.save)); logMsg("The game was updated. You're where you were."); }catch(e){} restoring=false; });
   ART.load("core").then(()=>ART.load("hub")).then(()=>ART.load("voice")).then(()=>ART.load("told")).then(()=>ART.load("camp")).then(()=>ART.load("sublevel-one")).then(()=>["drone","skitter"].forEach(k=>ART.load("e-"+k))).then(()=>ART.load("sfx")).then(()=>ART.load("arms")).then(()=>["m-hub","m-under"].forEach(k=>ART.load(k)));
 });
 const BLANK=JSON.stringify(serializeState()); // a cohort that has never been down
