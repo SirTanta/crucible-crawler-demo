@@ -3,7 +3,8 @@
 **[Play it in your browser](https://sirtanta.github.io/crucible-crawler-demo/play/)**, on a phone or a computer. It's free.
 
 **New since 0.69.1**
-- Jon, Riona, Bram and Elliot speak: on the walk to the arch, and in the quiet moments down below
+- It starts under the school now. Your three walk over out of the dark, you're briefed on the radio, and you're off. The yard is somewhere you come home to
+- Jon, Riona, Bram and Elliot speak, as you set off and in the quiet moments down below. So does the instructor who sends you
 - Side passages have been dug out properly: timbers, planks, and tools left where they fell
 - One tap and they keep walking. Or tap where you want to go
 - The first floors rebuilt: tracks and tunnel rings on the old line, new halls on Sublevel One, and light in every room
