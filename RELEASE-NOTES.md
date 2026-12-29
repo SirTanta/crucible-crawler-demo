@@ -1,4 +1,4 @@
-# Crucible Crawler demo 0.90.0
+# Crucible Crawler demo 0.91.0
 
 **[Play it in your browser](https://sirtanta.github.io/crucible-crawler-demo/play/)**, on a phone or a computer. It's free.
 
@@ -28,6 +28,6 @@
 - It's tested in Chromium. It hasn't been tried on many real phones, and older ones may struggle.
 - Known issues are listed in the [guide](wiki/Known-issues.md).
 
-**To play it offline**, download [crucible-crawler-demo-0.90.0.zip](https://sirtanta.github.io/crucible-crawler-demo/download/crucible-crawler-demo-0.90.0.zip), unpack it and open `index.html`.
+**To play it offline**, download [crucible-crawler-demo-0.91.0.zip](https://sirtanta.github.io/crucible-crawler-demo/download/crucible-crawler-demo-0.91.0.zip), unpack it and open `index.html`.
 
 The full game is coming soon. Until then, check out the books: the *Tanta Chronicles*.
