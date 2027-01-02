@@ -258,6 +258,13 @@
   .legend-row{display:grid; grid-template-columns:96px 1fr; gap:12px; align-items:center; font-size:15px; padding:7px 0; border-top:1px solid #263a40;} .legend-sym{display:flex; justify-content:center;} .legend-ico{font-size:20px; color:var(--gold);}
   #confirm-box .warn{color:var(--gold); margin:12px 0;} #confirm-partylist,#confirm-supplies{margin:6px 0 12px;}
   #scr-end{background:linear-gradient(rgba(9,17,20,.55),rgba(9,17,20,.93)),url("web/bg/the-climb.webp") 50%/cover;} #scr-end .inner{max-width:680px; margin:0 auto; padding:calc(60px + var(--st)) 22px 40px;} #scr-end h1{font-size:54px; color:#fbe9c4; margin-bottom:18px;} #scr-end p{font:18px/1.6 var(--book); margin-bottom:14px;} #end-stats{color:var(--dim); margin:18px 0;}
+  #scr-end.demo-end .inner{padding:calc(14px + var(--st)) 22px 20px; display:flex; flex-direction:column; gap:12px;} #scr-end.demo-end .inner>*{margin:0; width:100%; box-sizing:border-box;}
+  #scr-end.demo-end h1{font-size:36px; line-height:1.1; white-space:nowrap;}
+  #scr-end.demo-end #end-body{display:flex; flex-direction:column; gap:12px;} #scr-end.demo-end #end-body>*{margin:0!important; width:100%; max-width:none; box-sizing:border-box;} #scr-end.demo-end #end-body p{font:15px/1.4 var(--book);}
+  .offer{display:flex; flex-direction:column; gap:12px; padding:12px; background:#1b2a2f; border:1px solid #e6ad4c;} .offer b{font-size:20px; color:#f0bf6b;} .offer span{font:15px/1.4 var(--book);} .offer button,.offer a.buy{width:100%; margin:0; min-height:44px; box-sizing:border-box; text-align:center;}
+  #scr-end.demo-end .bookend{padding:12px 13px;} #scr-end.demo-end .bookend img{height:64px; width:auto;}
+  #scr-end.demo-end #end-stats{text-align:center; font-size:14px; line-height:1.2;}
+  #scr-end.demo-end #end-buttons{display:flex; flex-direction:column; gap:12px; margin:0;} #scr-end.demo-end #end-buttons button{width:100%; margin:0; min-height:44px; flex:none; padding-top:6px; padding-bottom:6px;}
 
   @media (pointer:coarse){
     #touch{display:flex; justify-content:space-between; align-items:center; max-width:640px; margin:10px auto 0;}
@@ -1266,6 +1273,7 @@ function activePartyMembers(){ return G.party.filter(p=>p.hp>0); }
 function firstName(u){ return u.name.split(" ")[0]; }
 
 function show(id){
+  if(id==="scr-end") el("scr-end").classList.remove("demo-end");
   if(id==="scr-game"&&!CB&&!document.querySelector(".overlay.on:not(.closing)")) inputLocked=false; // whatever ended the last fight, the controls come back
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
   el(id).classList.add("on");
@@ -3534,10 +3542,12 @@ function useCheckpoint(){
 
 const inDemo=id=>isHubFloor(id)||/^(BONUS_)?S[1-4]$/.test(id)||id==="B2"||id==="LAIR_cascade-warden";
 const FULL_GAME="";
-function demoEnd(){ if(demoEnd.on) return; demoEnd.on=true; autosave(); show("scr-end"); el("end-title").textContent="THE STAIR GOES ON";
-  el("end-body").innerHTML=`<p>There are eight more floors before Sublevel Two, and a sealed gate under that. Nobody has opened it from the inside.</p><p>This is as far down as the demo goes. Your four turn round at the top of the stair. It takes them longer than it should.</p>`+(FULL_GAME?`<p class="gold">The full game is out.</p>`:`<p class="gold">The full game is coming soon. While you wait, check out the books.</p>`)+bookend("They were twelve when it started.");
+function demoEnd(){ if(demoEnd.on) return; demoEnd.on=true; autosave(); show("scr-end"); el("scr-end").classList.add("demo-end"); el("end-title").textContent="THE STAIR GOES ON";
+  const app=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+  const offer=FULL_GAME?`<span>The full game is out.</span>${out(FULL_GAME,"Get the full game","main")}`:window.CrucibleShop?`<span>Eight more floors, and what's under the gate. One payment, and your save carries on.</span><button class="main" onclick="CrucibleShop.buy()">Buy the full game</button><button onclick="CrucibleShop.restore()">Restore purchase</button>`:`<span>${app?"Coming soon.":"Coming soon to iPhone."} There's nothing to buy here yet. While you wait, there are the books.</span>`;
+  el("end-body").innerHTML=`<p>There are eight more floors before Sublevel Two, and a sealed gate under that. Nobody has opened it from the inside.</p><p>This is as far down as the demo goes. Your four turn round at the top of the stair. It takes them longer than it should.</p><div class="offer"><b>The full game</b>${offer}</div>`+bookend("They were twelve when it started.");
   el("end-stats").textContent=`${G.steps} ${G.steps===1?"step":"steps"}, ${G.battles} ${G.battles===1?"fight":"fights"} won`;
-  el("end-buttons").innerHTML=(FULL_GAME?out(FULL_GAME,"Get the full game","main"):"")+`<button class="${FULL_GAME?"":"main"}" onclick="openBooks()">Check out the books</button><button onclick="demoEnd.on=false;enterHub()">Back to the yard<small>these floors are still yours to walk</small></button>`; }
+  el("end-buttons").innerHTML=`<button onclick="demoEnd.on=false;enterHub()">Back to the yard<small>these floors are still yours to walk</small></button>`; }
 
 function checkGameCompletion(){
   try{ KEEP.setItem("crucible_ngplus_unlocked","1"); }catch(e){}
@@ -6160,7 +6170,7 @@ function saveCard(k,title){ let s=null; try{ s=JSON.parse(KEEP.getItem(k)||"null
   return `<div class="faces">${ids.map(i=>PORTRAITS[i]?`<img src="web/p/${i}.webp" alt="${PORTRAITS[i].name}">`:"").join("")}</div><div class="what"><b>${placeOf(s)}</b><span>${title}Level ${lv} · ${ago(KEEP.when(k))}</span></div>`; }
 let sure=null;
 function drawSaves(){ const can=!!G.floorId&&!CB&&!G.endless&&!G.over; let h="";
-  for(const [k,t] of [["crucible_autosave","Autosave · "],["crucible_auto1","A floor earlier · "],["crucible_auto2","Before that · "],["crucible_before_jump","Before you jumped ahead · "]]){ const c=saveCard(k,t); if(c) h+=`<div class="slot auto">${c}<div class="do"><button class="sm${k==="crucible_autosave"?" main":""}" onclick="loadKept('${k}')">Load</button></div></div>`; }
+  for(const [k,t] of [["crucible_autosave","Autosave · "],["crucible_auto1","A floor earlier · "],["crucible_auto2","Before that · "]]){ const c=saveCard(k,t); if(c) h+=`<div class="slot auto">${c}<div class="do"><button class="sm${k==="crucible_autosave"?" main":""}" onclick="loadKept('${k}')">Load</button></div></div>`; }
   for(let i=1;i<=SLOTS;i++){ const k=slotKey(i), c=saveCard(k,`Slot ${i} · `); h+=`<div class="slot${c?"":" empty"}">${c||`<div class="what"><b>Slot ${i}</b><span>empty</span></div>`}<div class="do">${can?`<button class="sm" onclick="saveSlot(${i})">${sure==="s"+i?"Replace it?":"Save here"}</button>`:""}${c?`<button class="sm" onclick="loadKept('${k}')">Load</button><button class="sm" onclick="wipeSlot(${i})" aria-label="Delete slot ${i}">${sure==="d"+i?"Delete it?":"Delete"}</button>`:""}</div></div>`; }
   el("save-list").innerHTML=h; el("save-where").textContent=({account:KEEP.pending?"Saving to your account…":"Saved to your account. It will be here on any device.",looking:"Looking for your saves…",trouble:"Saved on this device. Your account can't be reached right now, so it will try again.",device:"Saved on this device only. Clearing the browser would clear it, so keep a code for anything precious."})[KEEP.state]+(G.endless?" An endless run has one life, so it can't be copied to a slot.":""); }
 function saveSlot(i){ if(KEEP.getItem(slotKey(i))&&sure!=="s"+i){ sure="s"+i; drawSaves(); return; } sure=null; KEEP.setItem(slotKey(i),JSON.stringify(serializeState())); KEEP.flush(); SND.play("log",{v:.7}); drawSaves(); }
