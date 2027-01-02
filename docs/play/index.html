@@ -215,6 +215,19 @@
   .box{background:#132127 url(web/bg/slab.webp) 50% 0/420px; box-shadow:inset 0 1px 0 rgba(255,236,196,.20),inset 0 0 0 1px rgba(255,236,196,.055),inset 0 0 70px rgba(4,9,11,.55); width:100%; max-width:660px; max-height:100%; overflow-y:auto; padding:22px 22px 18px; clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px); -webkit-overflow-scrolling:touch;} .box.wide{max-width:900px;}
   .box h2{font-size:32px; color:#fbe9c4;} .box h3{font-size:21px; margin:18px 0 6px;}
   .box>.btnrow:last-child{position:sticky; bottom:-18px; margin:16px -22px -18px; padding:12px 22px 18px; background:linear-gradient(transparent,#141f23 26%);}
+  #talkfig{display:none;} #ov-dialog.close{background:linear-gradient(transparent 60%,rgba(6,11,14,.9) 70%,#070c0f 78%);}
+  #ov-dialog.close #talkfig{display:block; position:absolute; left:0; right:0; bottom:33%; height:min(60%,calc(100vw * 1.55)); pointer-events:none;}
+  #talkfig .foot{position:absolute; left:50%; bottom:-.6%; width:54%; height:5%; transform:translateX(-50%); background:radial-gradient(closest-side,rgba(12,20,30,.6),rgba(12,20,30,.28) 55%,transparent);}
+  #talkfig img{position:absolute; left:50%; bottom:0; height:100%; width:auto; max-width:none; transform:translateX(-50%); transform-origin:50% 100%; opacity:0; transition:opacity .22s; filter:brightness(.96) saturate(.95) drop-shadow(0 0 2px rgba(190,210,235,.35));}
+  #talkfig img.on{opacity:1; animation:talkbreath 4.2s ease-in-out infinite;} @keyframes talkbreath{50%{transform:translateX(-50%) scale(1.004,1.009);}}
+  @media (prefers-reduced-motion:reduce){#talkfig img.on{animation:none;}}
+  #ov-dialog.close .stage,#ov-dialog.close #dlg-set,#ov-dialog.close #dlg-who{display:none;}
+  #ov-dialog.close .box{position:absolute; left:0; right:0; bottom:0; height:33%; display:flex; flex-direction:column;}
+  #ov-dialog.close .box .say{flex:1; min-height:0; display:flex; flex-direction:column; background:none; clip-path:none; padding:8px 22px max(14px,env(safe-area-inset-bottom));}
+  #ov-dialog.close #dlg-text{min-height:0; flex:1; font-size:19px; line-height:1.45; text-shadow:0 1px 3px #000;} #ov-dialog.close.pick #dlg-text{flex:none;}
+  #ov-dialog.close .say>button{align-self:flex-end; float:none; margin:0;} #ov-dialog.close.pick .say>button{display:none;}
+  #ov-dialog.close #dlg-picks{gap:6px; margin-top:8px;} #ov-dialog.close #dlg-picks button{background:rgba(32,54,61,.82); min-height:40px; padding:8px 14px 9px; font-size:16px;}
+  body.closetalk #cv{filter:blur(1.6px) brightness(.93) saturate(1.05); transform:translateY(-22%) scale(1.2);} body.closetalk #scr-game>*,body.closetalk #tags,body.closetalk #barks,body.closetalk #coach{visibility:hidden;}
   #ov-dialog{align-items:flex-end; background:linear-gradient(transparent 20%,rgba(4,9,11,.8) 78%);}
   #ov-dialog .box{max-width:900px; overflow:visible; clip-path:none; background:none; padding:0; position:relative; z-index:0; cursor:pointer;}
   #ov-dialog{--ph:min(37vh,350px);} .stage{position:relative; height:var(--ph); pointer-events:none;} .stage canvas{position:absolute; bottom:0; height:100%; width:auto; max-width:none; display:block; opacity:1; filter:brightness(.88) saturate(.94); transform:scale(.92); transition:transform .26s cubic-bezier(.2,.8,.3,1),filter .26s,opacity .2s; z-index:1;} .stage canvas[hidden]{display:none;} .stage canvas.flip{scale:-1 1;}
@@ -354,6 +367,7 @@
 </div>
 
 <div id="ov-dialog" class="overlay" onclick="tapDialog()">
+  <div id="talkfig" aria-hidden="true"></div>
   <div class="box"><div class="stage" aria-hidden="true"><canvas id="dlg-left" hidden></canvas><canvas id="dlg-right" hidden></canvas></div><div id="dlg-set" aria-hidden="true" hidden><canvas width="300" height="330"></canvas><div class="wave"><canvas width="220" height="36"></canvas><i class="bars"><u></u><u></u><u></u><u></u></i></div></div>
     <div class="say"><div id="dlg-speaker"></div><div id="dlg-who"></div><div id="dlg-text"></div><div id="dlg-picks" hidden></div><button class="main" data-go>Go on</button></div></div>
 </div>
@@ -1260,7 +1274,7 @@ function show(id){
 }
 const fading={};
 function openOverlay(id){ clearTimeout(fading[id]); const n=el(id); n.classList.remove("closing"); n.classList.add("on"); setTimeout(focusFirst,30); }
-function closeOverlay(id){ if(id==="ov-inv") closePack();
+function closeOverlay(id){ if(id==="ov-inv") closePack(); if(id==="ov-dialog") setTimeout(closeTalkOff,PREFERS_REDUCED_MOTION?0:140);
   const node = el(id); if(!node.classList.contains("on")||node.classList.contains("closing")) return;
   node.classList.add("closing"); fading[id]=setTimeout(()=>node.classList.remove("on","closing"), PREFERS_REDUCED_MOTION?0:140);
   inputLocked=false;
@@ -2240,7 +2254,7 @@ const V = (()=>{
     if(s.now===null){ s.now=w; s.t=1; } else if(w!==s.now&&s.hold<=0&&s.t>=1){ s.was=s.now; s.now=w; s.t=0; s.hold=1.1; } s.t=Math.min(1,s.t+(PREFERS_REDUCED_MOTION?1:dt/.34));
     const y=o.y==null?ground(x,z):o.y, sn=F.hub&&F.mood.s, H=h*m.k, base=y-h*(m.k-1)*m.f, one=(n,a,back)=>{ const S=selfOf(K(n),x,z), bx=(x-cam.x)/(d||1)*back, bz=(z-cam.z)/(d||1)*back; if(n===s.now) s.body=S; else if(s.body) ["wt","wT","wAt","turn","look","yaw","a","blink","shut","ph"].forEach(q=>S[q]=s.body[q]); /* one body, whichever painting it's wearing */ S.flip=n==="away"?s.side||1:1; if(busy.includes(n)) S.turn=S.look*.03; const v=VEIL[id]??1, q=VEIL[id]==null?1:1-.26/Math.max(.6,Math.hypot(x-cam.x,z-cam.z)); /* over a solid figure: brought in front of it, and shrunk to match */ add({S,x:cam.x+(x+bx-cam.x)*q,z:cam.z+(z+bz-cam.z)*q,y:cam.y+(base-cam.y)*q,h:H*q,fa:a*v,shd:v<1?0:h*.34,gain:F.hub?2.0:F.room?1.9:1.55,sun:sn?sn.map(v=>(v*.45+(sn[0]+sn[1]+sn[2])/3*.55)*.42):null /* painted in daylight already: brighter in the sun, not yellower */}); };
     const c=castFrom(x,z,y), l=Math.hypot(c[0],c[1]); if(l>.05) add({k:K(s.now),x:x+c[0]*.02,z:z+c[1]*.02,y:y+.016,h:H,up:[c[0],0,c[1]],rt:[-c[1]/l,0,c[0]/l],tint:[0,0,0],a:c[4]*.9,nofog:1}); if(s.t<1&&s.was&&!s.body) s.body=selfOf(K(s.was),x,z); if(s.t===0||s.mv!==s.now){ const S=selfOf(K(s.now),x,z); if(s.body&&s.body!==S) ["wt","wT","wAt","turn","look","yaw","a","ph"].forEach(q=>S[q]=s.body[q]); s.mv=s.now; s.body=S; } if(s.t<1&&s.was) one(s.was,Math.min(1,2-2*s.t),.03); one(s.now,s.t<1?Math.min(1,2*s.t):1,0); return true; }
-  function paintedOne(add,id,k,x,z,h,o){ if(!API.flat&&F.hub&&stance(add,id,x,z,h,o||{})) return; if(ART.crowd&&ART.crowd[id]){ castOne(id,x,z,h/(ART.crowd[id].h||.9)); return; } o=o||{}; const c=castFrom(x,z,ground(x,z)), l=Math.hypot(c[0],c[1]), y=ground(x,z); if(l>.05) add({k,x:x+c[0]*.02,z:z+c[1]*.02,y:y+.016,h,up:[c[0],0,c[1]],rt:[-c[1]/l,0,c[0]/l],tint:[0,0,0],a:c[4]*.9,nofog:1,fl:o.fl}); const me=selfOf(k,x,z); if(me){ const sn=F.hub&&F.mood.s; add({S:me,x,z,y:o.y==null?y:o.y,h,shd:o.shd||h*.34,gain:F.hub?2.0:F.room?1.9:F.safe?1.55:2.5,sun:sn?sn.map(v=>v*.42):null}); return; } ART.load("people"); add(Object.assign({k,x,z,y,h,sway:.004,br:.006,rate:1.1,ph:x*2+z,shd:h*.34},o)); }
+  function paintedOne(add,id,k,x,z,h,o){ if(API.away===id) return; if(!API.flat&&F.hub&&stance(add,id,x,z,h,o||{})) return; if(ART.crowd&&ART.crowd[id]){ castOne(id,x,z,h/(ART.crowd[id].h||.9)); return; } o=o||{}; const c=castFrom(x,z,ground(x,z)), l=Math.hypot(c[0],c[1]), y=ground(x,z); if(l>.05) add({k,x:x+c[0]*.02,z:z+c[1]*.02,y:y+.016,h,up:[c[0],0,c[1]],rt:[-c[1]/l,0,c[0]/l],tint:[0,0,0],a:c[4]*.9,nofog:1,fl:o.fl}); const me=selfOf(k,x,z); if(me){ const sn=F.hub&&F.mood.s; add({S:me,x,z,y:o.y==null?y:o.y,h,shd:o.shd||h*.34,gain:F.hub?2.0:F.room?1.9:F.safe?1.55:2.5,sun:sn?sn.map(v=>v*.42):null}); return; } ART.load("people"); add(Object.assign({k,x,z,y,h,sway:.004,br:.006,rate:1.1,ph:x*2+z,shd:h*.34},o)); }
   const step3=([A,fa,B,fb,mx,b,t])=>{ gl.bindTexture(gl.TEXTURE_2D,t); const V_=(i,buf,sz,ty,nm,st,of)=>{ gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i,sz,ty,nm,st,of); };
       V_(0,A.p,3,gl.SHORT,true,6,fa*b.v*6); V_(1,B.p,3,gl.SHORT,true,6,fb*b.v*6); V_(2,b.u,2,gl.UNSIGNED_SHORT,true,4,0); V_(3,A.n,3,gl.BYTE,true,4,fa*b.v*4); V_(4,B.n,3,gl.BYTE,true,4,fb*b.v*4); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,b.i); gl.drawElements(gl.TRIANGLES,b.t,gl.UNSIGNED_SHORT,0); };
   function crowd(){ const here=[...(folk||[]),...Object.values(CAST).filter(c=>now-c.at<.25&&c.fl===F.id)]; if(!here.length||!ART.crowd) return; const lay=[]; const m=F.mood, u=PF.u; gl.useProgram(PF.p); camU(PF); gl.uniform1f(u.expo,.95*(1-.38*duel)); gl.uniform3fv(u.amb,m.amb.map(v=>v*.98)); gl.uniform3fv(u.fogc,m.fog); gl.uniform1f(u.fogd,WALKUP.on?m.d*.22:m.d); gl.uniform3fv(u.sun,m.s||[1.5,1.28,.94]); gl.uniform4fv(u.lp,LP); gl.uniform3fv(u.lc,LC); const s_=Math.sin(cam.yaw),c_=Math.cos(cam.yaw);
@@ -2508,7 +2522,7 @@ const V = (()=>{
   function tidy(key){ if(G.floorId!==HUB_FLOOR_ID) forget(Object.keys(T).filter(k=>k.startsWith("pose/"))); /* big, and only wanted in the yard */ been=[key,...been.filter(k=>k!==key)]; been.splice(3).forEach(k=>ART.drop(k)); const live=new Set(); for(const id of [G.floorId]) (ENCOUNTERS[id]||[]).forEach(p=>p.forEach(k=>live.add("e-"+k))); live.add("e-deepwarden"); patrolPack().forEach(k=>live.add("e-"+k)); const es=Object.keys(ART.packs).filter(k=>k.startsWith("e-")&&ART.ready(k)); if(es.length>8) es.filter(k=>!live.has(k)).slice(0,es.length-8).forEach(k=>ART.drop(k)); }
   function forget(ks){ ks.forEach(k=>{ if(T[k]){ gl.deleteTexture(T[k]); delete T[k]; } }); }
   function floor(id){ want=id; const key=isHubFloor(id)?"hub":(floorEnvKey(id)==="procedural-corridor"?"zone-foundation":floorEnvKey(id)); snap(); el("stage").classList.add("loading");
-    Promise.all([ART.load("core"),ART.load("props"),ART.load(key),isShelter(id)||isHubFloor(id)?ART.load("camp"):0,isShelter(id)&&G.party.some(p=>/^(antonio|gavon|isla)$/.test(p.id))?ART.load("cohort"):0,isHubFloor(id)?ART.load("yard"):0,isHubFloor(id)?ART.load("poses"):0,id===HUB_FLOOR_ID?ART.load("sky"):0,id===HUB_FLOOR_ID?ART.load("sublevel-one"):0,isHubFloor(id)?ART.load("folk"):0,isHubFloor(id)?ART.load("cohort"):0,isShelter(id)||isHubFloor(id)?ART.load("people"):0,id==="HUB-POST"?ART.load("arms"):0,LANDMARK[id]?ART.load("land"):0,kitFor(id)?ART.load(kitFor(id)):0,isHubFloor(id)?0:ART.load("well")]).then(()=>{ if(want===id) sync(true); }); }
+    Promise.all([ART.load("core"),ART.load("props"),ART.load(key),isShelter(id)||isHubFloor(id)?ART.load("camp"):0,isShelter(id)&&G.party.some(p=>/^(antonio|gavon|isla)$/.test(p.id))?ART.load("cohort"):0,isHubFloor(id)?ART.load("yard"):0,isHubFloor(id)?ART.load("poses"):0,id===HUB_FLOOR_ID?ART.load("sky"):0,id===HUB_FLOOR_ID?ART.load("sublevel-one"):0,isHubFloor(id)?ART.load("folk"):0,isHubFloor(id)?ART.load("cohort"):0,isHubFloor(id)&&Object.keys(CLOSE_TALKS).length?ART.load("closeups"):0,isShelter(id)||isHubFloor(id)?ART.load("people"):0,id==="HUB-POST"?ART.load("arms"):0,LANDMARK[id]?ART.load("land"):0,kitFor(id)?ART.load(kitFor(id)):0,isHubFloor(id)?0:ART.load("well")]).then(()=>{ if(want===id) sync(true); }); }
   function sync(force){ const id=G.floorId; if(!id) return; const key=isHubFloor(id)?"hub":floorEnvKey(id); if(force||built!==id+"|"+G.grid.length){ if(!ART.ready("core")||!ART.ready(key==="procedural-corridor"?"zone-foundation":key)) return; build(id); built=id+"|"+G.grid.length; snap(); el("stage").classList.remove("loading"); if(!C) tidy(key==="procedural-corridor"?"zone-foundation":key); } }
   function frame(dt){
     if(gl.isContextLost()) return; if(trip){ now+=dt; if(ride(dt)) return; el("fade").style.opacity=""; const q=el("fade"); q.classList.remove("go"); void q.offsetWidth; q.classList.add("go"); } if(!F.key||want!==F.id) return; if(freeze>0){ freeze-=dt; dt*=.08; } now+=dt; glide(dt); turnMood(dt);
@@ -3630,7 +3644,7 @@ function answer(i){ const P=LINE.pick, q=P&&P.pick[i]; if(!q) return; LINE.pick=
 function tapDialog(){ if(writing()){ LINE.n=LINE.full; showLine(); return; } if(LINE.pick) return; /* they're waiting for you */ advanceDialog(); }
 function advanceDialog(first){
   if(!first && dialogQueue.length===0){
-    SND.hush(); el("ov-dialog").classList.remove("on","closing"); inputLocked=false;
+    SND.hush(); closeTalkOff(); el("ov-dialog").classList.remove("on","closing"); inputLocked=false;
     if(dialogDone){ const f=dialogDone; dialogDone=null; f(); }
     return;
   }
@@ -3646,7 +3660,7 @@ function advanceDialog(first){
   if(LINE.air) Rc.hidden=Rc!==me; else if(nx&&nx!==pid&&!seatOf_(nx)&&(Lc.hidden||Rc.hidden)) place(nx,pid);
   [Lc,Rc].forEach(c=>{ const on=c===me; if(!on&&!c.hidden){ c._f.mute=true; const n_=dialogQueue.find(l=>Array.isArray(l)&&here(l)===c._f.pid); /* and starts to take it in before they answer */ c._f.when=c._f.t+Math.min(4,tx.length/46*.6); c._f.next=n_&&next===n_?n_[2]||moodFor(n_[1],here(n_)):null; } c.classList.toggle("on",on); });
   D.classList.toggle("theirs",!!pid&&pid!==lead); D.classList.toggle("comms",comms); D.classList.toggle("onair",!!LINE.air); if(dialogQueue[0]&&!Array.isArray(dialogQueue[0])) LINE.pick=dialogQueue.shift();
-  el("dlg-who").textContent=said&&said!==lead?whoLine(said):""; el("dlg-speaker").textContent = sp==="—" ? "" : sp.replace(/\s*\(comms\)/i,"").replace(/^[A-Z\s.'-]+$/,q=>q.toLowerCase().replace(/(^|[\s-])[a-z]/g,c=>c.toUpperCase()));
+  if(CLOSEUP) closePose(said===CLOSEUP?(LINE.pick?"notice":"talk"):"stand"); el("dlg-who").textContent=said&&said!==lead?whoLine(said):""; el("dlg-speaker").textContent = sp==="—" ? "" : sp.replace(/\s*\(comms\)/i,"").replace(/^[A-Z\s.'-]+$/,q=>q.toLowerCase().replace(/(^|[\s-])[a-z]/g,c=>c.toUpperCase()));
   { const v_=comms&&SPOKEN[tx.slice(0,22)], k=v_||said&&TOLD[(said==="ashvale"?"sera":said)+"|"+tx], /* whoever is speaking, not whoever is listening */ len=k?SND.say((v_?"v-":"t-")+k,comms?AIR.sig:null):(SND.hush(),0); LINE.cps=len?tx.length/len:46; } LINE.tx=tx; LINE.t=0; LINE.n=PREFERS_REDUCED_MOTION?tx.length:0; LINE.full=tx.length; showLine(); if(!first&&SND.synth) SND.synth(({tone})=>tone(880,660,.05,.05,0,"triangle"));
   openOverlay("ov-dialog");
 }
@@ -5445,7 +5459,7 @@ const CONV={
   isla:[{k:"form",s:0,o:()=>[["T","You signed your form in the box marked office use only."],["T","They'll think you're stupid or you're hiding something. I told them stupid. You're welcome."]],
       pick:[{t:"Thank you?",re:[["T","It buys you a week. Nobody audits stupid."]]},
         {t:"What would I be hiding?",re:[["T","I don't know yet. You've started looking at the doors before you look at the people."],["T","You didn't do that at home."]]},
-        {t:"What did you put on yours?",re:[["T","\u201cCuriosity.\u201d It's true, and nobody ever reads past it."]]}]},
+        {t:"What did you put on yours?",re:[["T","“Curiosity.” It's true, and nobody ever reads past it."]]}]},
 {k:"page",s:0,o:p=>[["T",{0:"Your week's up. I've made it two. You're stupid and you've got a cold.",1:"You're still doing it. The doors.",2:"Somebody read past it. I'm flattered. I'd also like to know who."}[p.form]],["T","I've found something. Every record of the lower floors has a page gone. It's the same page."]],
       pick:[{t:"What was on it?",re:[["T","If I knew that I'd be bored."],["T","Whoever did it had a key, and plenty of time. They weren't angry. They were tidy. I like that much less."]]},
         {t:"Leave it alone, Isla.",re:[["T","You've been saying that to me since we were seven."],["T","How has it gone?"]]},
@@ -5460,7 +5474,12 @@ const CONV={
         {t:"Cut them in half.",re:[["-","He actually stops."],["T","That's cheating."],["T","I don't hate it."]]}]}]
 };
 function convNext(id){ const C=CONV[id]; if(!C||you().id!=="jon"||G.endless||id==="jon") return null; const m=(G.conv||{})[id]||{n:0,v:-1,p:{}}, c=C[m.n]; if(!c||m.v===(G.visit||0)) return null; const st={early:0,mid:1,postincident:2,ngplus:2}[progressStage()]; return st==null||c.s>st?null:c; }
+const CLOSE_TALKS={}; let CLOSEUP=null;
+function closeTalk(id){ if(innerHeight<=innerWidth||!ART.img["closeups/"+id+"-stand"]) return; CLOSEUP=id; V.away=id; const F_=el("talkfig"); F_.innerHTML='<div class="foot"></div>'; ["stand","talk","notice"].forEach(p=>{ const i=ART.img["closeups/"+id+"-"+p].cloneNode(); i.alt=""; i.dataset.p=p; F_.append(i); }); el("ov-dialog").classList.add("close"); document.body.classList.add("closetalk"); closePose("stand"); }
+function closePose(p){ if(CLOSEUP) el("talkfig").querySelectorAll("img").forEach(i=>i.classList.toggle("on",i.dataset.p===p)); }
+function closeTalkOff(){ if(!CLOSEUP) return; CLOSEUP=null; V.away=null; el("ov-dialog").classList.remove("close"); document.body.classList.remove("closetalk"); el("talkfig").innerHTML=""; }
 function convStart(id,fin,pre){ const c=convNext(id); if(!c) return false; const m=(G.conv=G.conv||{})[id]||(G.conv[id]={n:0,v:-1,p:{}}), nm=PORTRAITS[id].name, L=l=>[l[0]==="T"?nm:l[0]==="Y"?you().name:"\u2014",l[1],l[2]];
+  if(CLOSE_TALKS[id+"."+c.k]) closeTalk(CLOSE_TALKS[id+"."+c.k]); /* before the first line, so they open on the right pose */
   queueDialog([...(pre||meetLines(id)),...c.o(m.p).map(L),{pick:c.pick.map(q=>({t:q.t,m:q.m,re:q.re.map(L)})),on:i=>{ m.p[c.k]=i; m.n++; m.v=G.visit||0; G.bondCount[id]=(G.bondCount[id]||0)+2; saveSoon(); }}],()=>{ fin&&fin(); if(CONV[id][m.n]) logMsg(`${firstName(CHARS[id])} will remember that.`); renderAll(); }); return true; }
 const TALK_OF={
   nm:[f=>`${f.n}. On the board it's one line. I'd have thought it would be longer.`,f=>`Everyone's talking about ${f.n}. You look like you'd rather they didn't.`,f=>`So ${f.n} is dead. I'd got used to being told not to go down there.`],
