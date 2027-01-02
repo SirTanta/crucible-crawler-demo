@@ -6035,7 +6035,7 @@ function serializeState(){
     triggeredHidden: Object.fromEntries(Object.entries(G.triggeredHidden).map(([k,v])=>[k,[...v]])),
     bonusReturn: G.bonusReturn,
     ngPlus: G.ngPlus, ngCycle: G.ngCycle, ngBase:G.ngBase||0, ngDescent:G.ngDescent||0, ngTerms:G.ngTerms||{}, climbed:G.climbed||0,
-    climbStage: G.climbStage||0, bondCount: G.bondCount||{}, conv: G.conv||{}, hubLastEnding: hubLastEnding,
+    jump: G.jump||0, climbStage: G.climbStage||0, bondCount: G.bondCount||{}, conv: G.conv||{}, hubLastEnding: hubLastEnding,
     midBeatSeen: !!G.midBeatSeen, pace:G.pace||1, acts:G.acts||{},
     bossGates: G.bossGates||{},
     nmRank: G.nmRank||{}, hunted:G.nmFoughtThisVisit||{}, ph:G.ph||{}, drops:G.drops||{}, track:G.track||null, job:G.job||null, lastJob:G.lastJob||null, jobs:G.jobs||0, visit:G.visit||0, med:G.med||0, taught:G.taught||{}, met:G.met||{}, lostAt:G.lostAt||{}, lostMet:G.lostMet||{}, feats:G.feats||[], lands:G.lands||{}, woke:G.woke||{}, omen:G.omen||{},
@@ -6085,7 +6085,7 @@ function applyState(snap){
   G.triggeredHidden = {}; if(snap.triggeredHidden) for(const id in snap.triggeredHidden) G.triggeredHidden[id]=new Set(snap.triggeredHidden[id]);
   G.bonusReturn = snap.bonusReturn || null;
   G.pace=snap.pace||1; G.acts=snap.acts||{}; G.ngPlus = !!snap.ngPlus; G.ngCycle = snap.ngCycle||0; G.ngBase=snap.ngBase||0; G.ngDescent=snap.ngDescent||0; G.ngTerms=snap.ngTerms||{}; G.climbed=snap.climbed||0;
-  G.climbStage = snap.climbStage||0; G.bondCount = snap.bondCount||{}; G.conv = snap.conv||{};
+  G.jump=snap.jump||0; G.climbStage = snap.climbStage||0; G.bondCount = snap.bondCount||{}; G.conv = snap.conv||{};
   G.midBeatSeen = !!snap.midBeatSeen;
   G.bossGates = snap.bossGates || {};
   G.nmRank = snap.nmRank || {}; G.ph=snap.ph||{}; G.drops=snap.drops||{}; G.track=snap.track||null; G.job=snap.job||null; G.lastJob=snap.lastJob||null; G.jobs=snap.jobs||0; G.visit=snap.visit||0; G.med=snap.med||0; G.taught=snap.taught||{all:1}; G.met=snap.met||everyone(); G.lostAt=snap.lostAt||{}; G.lostMet=snap.lostMet||{}; G.feats=snap.feats||[]; G.lands=snap.lands||{}; G.woke=snap.woke||{}; G.omen=snap.omen||{}; setTimeout(yardCast);
@@ -6160,7 +6160,7 @@ function saveCard(k,title){ let s=null; try{ s=JSON.parse(KEEP.getItem(k)||"null
   return `<div class="faces">${ids.map(i=>PORTRAITS[i]?`<img src="web/p/${i}.webp" alt="${PORTRAITS[i].name}">`:"").join("")}</div><div class="what"><b>${placeOf(s)}</b><span>${title}Level ${lv} · ${ago(KEEP.when(k))}</span></div>`; }
 let sure=null;
 function drawSaves(){ const can=!!G.floorId&&!CB&&!G.endless&&!G.over; let h="";
-  for(const [k,t] of [["crucible_autosave","Autosave · "],["crucible_auto1","A floor earlier · "],["crucible_auto2","Before that · "]]){ const c=saveCard(k,t); if(c) h+=`<div class="slot auto">${c}<div class="do"><button class="sm${k==="crucible_autosave"?" main":""}" onclick="loadKept('${k}')">Load</button></div></div>`; }
+  for(const [k,t] of [["crucible_autosave","Autosave · "],["crucible_auto1","A floor earlier · "],["crucible_auto2","Before that · "],["crucible_before_jump","Before you jumped ahead · "]]){ const c=saveCard(k,t); if(c) h+=`<div class="slot auto">${c}<div class="do"><button class="sm${k==="crucible_autosave"?" main":""}" onclick="loadKept('${k}')">Load</button></div></div>`; }
   for(let i=1;i<=SLOTS;i++){ const k=slotKey(i), c=saveCard(k,`Slot ${i} · `); h+=`<div class="slot${c?"":" empty"}">${c||`<div class="what"><b>Slot ${i}</b><span>empty</span></div>`}<div class="do">${can?`<button class="sm" onclick="saveSlot(${i})">${sure==="s"+i?"Replace it?":"Save here"}</button>`:""}${c?`<button class="sm" onclick="loadKept('${k}')">Load</button><button class="sm" onclick="wipeSlot(${i})" aria-label="Delete slot ${i}">${sure==="d"+i?"Delete it?":"Delete"}</button>`:""}</div></div>`; }
   el("save-list").innerHTML=h; el("save-where").textContent=({account:KEEP.pending?"Saving to your account…":"Saved to your account. It will be here on any device.",looking:"Looking for your saves…",trouble:"Saved on this device. Your account can't be reached right now, so it will try again.",device:"Saved on this device only. Clearing the browser would clear it, so keep a code for anything precious."})[KEEP.state]+(G.endless?" An endless run has one life, so it can't be copied to a slot.":""); }
 function saveSlot(i){ if(KEEP.getItem(slotKey(i))&&sure!=="s"+i){ sure="s"+i; drawSaves(); return; } sure=null; KEEP.setItem(slotKey(i),JSON.stringify(serializeState())); KEEP.flush(); SND.play("log",{v:.7}); drawSaves(); }
